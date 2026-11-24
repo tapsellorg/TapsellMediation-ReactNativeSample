@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@react-native-tapsell-mediation/legacy": "^1.4.0-alpha03",
-    "@react-native-tapsell-mediation/tapsell": "^1.4.0-alpha03",
+    "@react-native-tapsell-mediation/legacy": "^1.4.0-alpha05",
+    "@react-native-tapsell-mediation/tapsell": "^1.4.0-alpha05",
     "@react-navigation/native": "^6.1.18",
     "@react-navigation/native-stack": "^6.11.0",
     "react": "^18.3.1",

@@ -1,4 +1,5 @@
 import { Button, View } from 'react-native';
+import { BannerPosition } from '@react-native-tapsell-mediation/tapsell';
 import { AdKeys } from '../../Constants';
 import React, { useState } from 'react';
 import { styles } from './styles';
@@ -28,6 +29,17 @@ const BannerScreen = () => {
         }}
       />
       <Button title="Show Ad" onPress={() => showBannerAdCallBack(ad ?? '')} />
+      <Button
+        title="Show Ad With Margins"
+        onPress={() =>
+          showBannerAdCallBack(ad ?? '', BannerPosition.Bottom, {
+            top: 50,
+            bottom: 50,
+            left: 20,
+            right: 20,
+          })
+        }
+      />
       <Button
         title="Destroy Ad"
         onPress={() => destroyBannerAdCallBack(ad ?? '')}

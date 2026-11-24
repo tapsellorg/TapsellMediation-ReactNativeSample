@@ -5,6 +5,7 @@ import {
   BannerPosition,
   BannerSize,
   CompletionState,
+  type BannerMargins,
   type NativeAdDispatch,
   requestRewardedAd,
   requestBannerAd,
@@ -191,23 +192,32 @@ export const useAdProvider = () => {
   );
 
   const showBannerAdCallBack = useCallback(
-    (adId: string, position: BannerPosition = BannerPosition.Bottom) => {
+    (
+      adId: string,
+      position: BannerPosition = BannerPosition.Bottom,
+      margins?: BannerMargins,
+    ) => {
       addLog('showAd');
       if (!adId) {
         addLog('AdId does not exist');
         return;
       }
-      showBannerAd(adId, position, {
-        onAdImpression: () => {
-          addLog('onAdImpression');
+      showBannerAd(
+        adId,
+        position,
+        {
+          onAdImpression: () => {
+            addLog('onAdImpression');
+          },
+          onAdClicked: () => {
+            addLog('onAdClicked');
+          },
+          onAdFailed: (error: string) => {
+            addLog('onAdFailed: ' + error);
+          },
         },
-        onAdClicked: () => {
-          addLog('onAdClicked');
-        },
-        onAdFailed: (error: string) => {
-          addLog('onAdFailed: ' + error);
-        },
-      });
+        margins,
+      );
     },
     [addLog],
   );

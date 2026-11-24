@@ -79,6 +79,12 @@ android {
 
     namespace "ir.tapsell.mediation.sample"
     defaultConfig {
+        // Tapsell Mediation Configuration Start
+        manifestPlaceholders = [
+            TapsellMediationAppKey: "76798342-99a7-4a5f-bf5a-60a088d5dcfb",
+            TapsellMediationAdmobAdapterSignature: "ca-app-pub-3940256099942544~3347511713"
+        ]
+        // Tapsell Mediation Configuration End
         applicationId "ir.tapsell.mediation.sample"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
