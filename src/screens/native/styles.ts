@@ -4,7 +4,7 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  adList: {
+  adContainer: {
     flex: 0.7,
   },
   log: {

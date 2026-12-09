@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Button, FlatList, View } from 'react-native';
+import { Button, View } from 'react-native';
 import { AdKeys } from '../../Constants';
 import { styles } from './styles';
 import { useAdProvider } from '../../ad/AdProvider';
@@ -14,20 +14,21 @@ const NativeScreen = () => {
     clickNativeAdCallBack,
     logMessage,
   } = useAdProvider();
-  const [ads, setAds] = useState<string[]>([]);
+  const [ad, setAd] = useState<string | null>(null);
+  const [shownAd, setShownAd] = useState<string | null>(null);
   const adsRef = useRef<string[]>([]);
 
   const destroyAd = useCallback(
-    (ad: string) => {
-      destroyNativeAdCallBack(ad);
+    (adId: string) => {
+      destroyNativeAdCallBack(adId);
     },
     [destroyNativeAdCallBack],
   );
 
   useEffect(() => {
     return () => {
-      adsRef.current.forEach(ad => {
-        destroyAd(ad);
+      adsRef.current.forEach(adId => {
+        destroyAd(adId);
       });
     };
   }, [destroyAd]);
@@ -40,18 +41,25 @@ const NativeScreen = () => {
           try {
             const adId = await requestNativeAdCallBack(AdKeys.LegacyKeys.NATIVE);
             adsRef.current = [adId, ...adsRef.current];
-            setAds([adId, ...ads]);
+            setAd(adId);
           } catch {}
         }}
       />
-
-      <FlatList
-        style={styles.adList}
-        keyExtractor={(ad: string) => ad}
-        data={ads}
-        renderItem={({ item }) => (
+      <Button
+        title="Show Ad"
+        onPress={() => {
+          if (ad) {
+            if (shownAd && shownAd !== ad) {
+              destroyAd(shownAd);
+            }
+            setShownAd(ad);
+          }
+        }}
+      />
+      {shownAd && (
+        <View style={styles.adContainer}>
           <NativeAdView
-            adId={item}
+            adId={shownAd}
             showNativeAdCallBack={showNativeAdCallBack}
             clickNativeAdCallBack={clickNativeAdCallBack}
             onAdImpression={() => {
@@ -64,8 +72,8 @@ const NativeScreen = () => {
               console.log('onAdFailed', error);
             }}
           />
-        )}
-      />
+        </View>
+      )}
       <LogText style={styles.log} message={logMessage} />
     </View>
   );
